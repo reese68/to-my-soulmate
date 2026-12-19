@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff4d8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>To my soulmate</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath fill='%23fb96a4' d='M24 40C17 33 4 26 3 15C2 1 17 -1 24 11C34 -3 48 3 45 17Q43 26 24 40Z'/%3E%3C/svg%3E">
+  <link rel="preload" href="art/birthday.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/pencil.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/pen.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261219-4">
+  <script defer src="content.js?v=20261219-4"></script>
+  <script defer src="music.js?v=20261219-4"></script>
+  <script defer src="app.js?v=20261219-4"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 从白纸手稿中减去纸底及边缘的白色，保留粉色填充和深色笔迹。 -->
+    <filter id="paperInk" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" result="paper" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 3.1 0 0 -2"/>
+      <feComposite in="SourceGraphic" in2="paper" operator="arithmetic" k2="1" k3="-1"/>
+    </filter>
+    <!-- 笔画边缘微微晃动，露出纸色。小字的颗粒更轻。 -->
+    <filter id="pencilTitle" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".62 .48" numOctaves="3" seed="8" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.25 0 0 0 -.29" result="pigment"/>
+      <feComposite in="ink" in2="pigment" operator="in"/>
+    </filter>
+    <filter id="pencilLabel" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".65 .5" numOctaves="2" seed="3" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale=".95" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 .11" result="pigment"/>
+      <feComposite in="ink" in2="pigment" operator="in"/>
+    </filter>
+    <filter id="pencil" x="-10%" width="120%" y="-20%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="2.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <symbol id="heart" viewBox="0 0 48 44"><path d="M24 40C17 33 4 26 3 15C2 1 17 -1 24 11C34 -3 48 3 45 17Q43 26 24 40Z"/></symbol>
+    <!-- Each leaflet narrows to (56, 98). Its pale band joins its neighbours around the stem. -->
+    <path id="leafEdge" d="M56 98C44 84 17 64 8 46C-5 19 24 -9 51 13Q55 17 59 13C83 -8 119 17 103 47C93 65 72 80 56 98Z"/>
+    <path id="midrib" d="M56 97Q42 52 59 32C60 31 62 32 61 34Q51 55 59 91Z"/>
+    <radialGradient id="petalPink" cx=".5" cy="1" r="1.04">
+      <stop stop-color="#ef7191"/><stop offset=".37" stop-color="#ff99b0"/>
+      <stop offset=".72" stop-color="#ffc1cf"/><stop offset="1" stop-color="#ffa0b8"/>
+    </radialGradient>
+    <filter id="leafPencil" x="-24%" y="-12%" width="148%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="17" result="texture"/>
+      <feDisplacementMap in="SourceGraphic" in2="texture" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="drawn"/>
+      <!-- A thin layer of cream-coloured grain keeps the rosy pencil marks bright. -->
+      <feColorMatrix in="texture" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .91  1.15 0 0 0 -.44"/>
+      <feComposite in2="drawn" operator="atop"/>
+    </filter>
+    <g id="leafPaint" stroke="none">
+      <use href="#leafEdge" fill="url(#petalPink)"/>
+      <path fill="#ffe9d5" opacity=".68" d="M19 59Q35 43 55 43Q78 41 94 58L85 69Q73 56 55 57Q36 56 28 69Z"/>
+      <path fill="#fff6ea" opacity=".9" d="M13 34C10 21 23 10 33 15Q18 19 17 34Q15 39 13 34Z"/>
+      <use href="#leafEdge" fill="none" stroke="#e56a88" stroke-width="4.6"/>
+    </g>
+    <g id="leafVeins" stroke="none">
+      <path d="M55 70Q45 58 35 56M55 59Q65 46 77 44" stroke="#e46888" stroke-width="3.2" opacity=".7"/>
+      <use href="#midrib" fill="#da587c"/>
+    </g>
+    <g id="leafSpots" fill="#fff8ec" stroke="none">
+      <circle cx="32" cy="30" r="4.2"/><circle cx="76" cy="22" r="3.4"/>
+      <circle cx="90" cy="35" r="4.3"/><circle cx="43" cy="39" r="2.6"/>
+    </g>
+    <g id="leafStripes" stroke="#fff5e6" stroke-width="4.5" opacity=".84">
+      <path d="M25 32L38 19M34 41L47 28M71 34L86 19M83 41L95 29"/>
+    </g>
+    <symbol id="star" viewBox="0 0 40 46"><path d="M20 2Q20 22 37 22Q20 23 20 44Q18 23 3 22Q19 20 20 2Z"/></symbol>
+    <symbol id="rays" viewBox="0 0 32 36"><path d="M4 3L12 12M24 2L23 9M2 22L11 23"/></symbol>
+    <symbol id="bow" viewBox="0 0 270 34"><path d="M3 14Q26 10 61 14T111 13M161 13Q184 17 208 13T267 15M134 12C103 -15 92 30 133 13C171 -15 171 30 136 13M132 14Q125 25 116 30M137 14Q143 27 154 30"/><ellipse cx="135" cy="13" rx="4" ry="4" fill="#ffb5b8"/></symbol>
+    <symbol id="note" viewBox="0 0 32 32"><path d="M10 24V8L26 4V20M10 13L26 9"/><ellipse cx="6" cy="24" rx="4.5" ry="3.4" fill="currentColor"/><ellipse cx="22" cy="20" rx="4.5" ry="3.4" fill="currentColor"/></symbol>
+    <symbol id="returnIcon" viewBox="0 0 32 32"><path d="M14 6L4 16L14 26M5 16Q17 15 28 16"/></symbol>
+    <symbol id="sound" viewBox="0 0 32 32"><path d="M4 12H10L17 6V26L10 20H4ZM22 11Q27 16 22 21M26 7Q34 16 26 25"/></symbol>
+  </defs>
+</svg>
+<template id="envelopeArt">
+  <button id="envelope" aria-label="打开生日信">
+    <svg viewBox="0 0 260 264" aria-hidden="true">
+      <defs>
+        <pattern id="mailLinen" width="9" height="9" patternUnits="userSpaceOnUse">
+          <path d="M0 1H9M1 0V9" fill="none" stroke="#d9a4a5" stroke-width=".72" opacity=".32"/>
+        </pattern>
+        <filter id="mailPencil" x="-18%" y="-40%" width="136%" height="160%" color-interpolation-filters="sRGB">
+          <feTurbulence baseFrequency=".32" type="fractalNoise" numOctaves="3" seed="8" result="tooth"/>
+          <feDisplacementMap in="SourceGraphic" in2="tooth" scale="1.7" xChannelSelector="G" yChannelSelector="R" result="line"/>
+          <feColorMatrix in="tooth" values="0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .83  .72 0 0 0 -.31"/>
+          <feComposite in2="line" operator="atop"/>
+        </filter>
+      </defs>
+      <g filter="url(#mailPencil)" stroke="#a68a7c" stroke-width="1.95">
+        <g transform="rotate(-13 130 135)">
+          <!-- 展开的粉色封口与奶油色内衬 -->
+          <path d="M26 93C51 72 79 55 115 21Q127 10 139 20C165 41 206 72 234 94L139 178Z" fill="#f8d1da"/>
+          <path d="M26 94Q80 91 131 93T234 94L232 205L29 208Z" fill="#fff5d9"/>
+          <g class="tucked">
+            <path d="M65 62Q93 58 125 60Q163 60 192 59L194 177L63 177Q66 116 65 62Z" fill="#fffcef" stroke="#af988a"/>
+            <g stroke="#d5b7a6" stroke-width="1.55">
+              <path d="M87 79Q96 75 104 78T123 77M132 77Q141 80 152 76L170 76"/>
+              <path d="M84 94Q89 92 98 94T114 92M118 92Q129 96 140 92T161 93L170 91"/>
+              <path d="M86 109C103 105 99 112 113 108Q129 105 134 108T158 106"/>
+              <path d="M96 122Q105 119 117 122T144 120"/>
+            </g>
+          </g>
+          <!-- 前袋和两侧的折痕 -->
+          <defs><path id="pocket" d="M25 94Q27 92 32 96C66 122 94 137 128 165C166 141 207 121 232 94Q236 91 236 99L235 211Q235 217 228 217Q180 216 133 217T34 216Q26 217 26 209Z"/></defs>
+          <use href="#pocket" fill="#ffebea"/>
+          <use href="#pocket" fill="url(#mailLinen)" stroke="none"/>
+          <path d="M28 213Q45 179 91 140M175 137Q215 166 233 211" stroke="#b99a89" stroke-width="1.7"/>
+          <!-- 宽缎带、翻折的内侧和两条燕尾 -->
+          <g class="ribbon" fill="#f8bdc5" stroke="#a17e73" stroke-width="1.9">
+            <path d="M126 152C101 186 56 208 9 219L31 227L20 239C71 224 113 190 133 158Z"/>
+            <path d="M131 156C147 193 190 213 234 211L218 200L236 190C188 192 164 170 137 148Z"/>
+            <path d="M116 158C89 178 55 199 48 174L60 149L111 150ZM141 158C159 174 206 195 212 168L193 135L148 145Z" fill="#e69fae"/>
+            <path d="M122 143C98 129 77 119 58 121C43 123 42 140 44 158C45 173 49 182 58 178C75 168 91 177 123 158Z"/>
+            <path d="M137 143C160 128 196 108 209 127C220 143 217 168 210 175C201 184 190 172 173 171Q151 169 136 157Z"/>
+            <path d="M119 148Q95 137 70 142M120 153Q90 150 75 161M140 147Q158 135 186 136M141 153Q167 147 188 156" fill="none" stroke="#bd8585" stroke-width="1.6"/>
+            <path d="M119 143Q121 137 134 138Q142 138 141 149L140 158Q139 164 124 162Q117 162 118 151Z" fill="#ffcbd0"/>
+            <path d="M124 141Q130 145 128 153M130 141Q135 144 134 149" fill="none" stroke="#c18f87" stroke-width="1.45"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+</template>
+<div id="book">
+  <div id="dust" aria-hidden="true"></div>
+  <nav><button id="back" hidden aria-label="回到主页"><svg><use href="#returnIcon"/></svg></button>
+  <button id="music" aria-label="关闭音乐" aria-pressed="true"><svg viewBox="0 0 32 32"><use href="#sound"/></svg><span></span></button></nav>
+  <main id="page" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<canvas id="party" aria-hidden="true"></canvas>
+</body>
+</html>
