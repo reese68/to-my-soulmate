@@ -14,7 +14,7 @@ const greeting = {
     {
       label: "一封小信",
       title: "和高中的你",
-      icon: "assets/01/icon.png",
+      icon: "assets/01/icon.webp",
       photo: "assets/01/44044.jpg",  // 例如 ["assets/01/a.jpg", "assets/01/b.jpg"]，纯文字用 false
       music: "zaiyiqi.MP3",  // 课桌
       caption: "一切开始的地方",
@@ -29,7 +29,7 @@ const greeting = {
     {
       label: "拍立得回忆",
       title: "和你的每一次见面",
-      icon: "assets/02/icon.png",
+      icon: "assets/02/icon.webp",
       photo: "assets/02/IMG_5561.jpg",
       music: "soulmate.MP3",  // 公交车
       caption: "还记得这一天吗，好可爱呀",
@@ -44,7 +44,7 @@ const greeting = {
     {
       label: "一份小礼物",
       title: "和你的异国时光",
-      icon: "assets/03/icon-v2.png",
+      icon: "assets/03/icon-v2.webp",
       photo: "assets/03/IMG_4851.jpg",
       music: "yeah.MP3",  // 手机通话
       caption: "终于见面啦",
@@ -59,7 +59,7 @@ const greeting = {
     {
       label: "悄悄的心愿",
       title: "和未来的你",
-      icon: "assets/04/icon.png",
+      icon: "assets/04/icon.webp",
       photo: "assets/04/IMG_5013.jpg",
       music: "olderyou.MP3",  // 小猫小狗
       caption: "未来的合照再来替换着一张吧",
@@ -84,11 +84,11 @@ const greeting = {
   finale: "生日快乐呀",
   // 信纸按这里的顺序翻页，保留原图背景和比例。
   letter: [
-    "assets/finale/IMG_1338.png",
-    "assets/finale/IMG_1340.png",
-    "assets/finale/IMG_1339.png",
-    "assets/finale/IMG_1341.png",
-    "assets/finale/IMG_1342.png"
+    "assets/finale/IMG_1338.webp",
+    "assets/finale/IMG_1340.webp",
+    "assets/finale/IMG_1339.webp",
+    "assets/finale/IMG_1341.webp",
+    "assets/finale/IMG_1342.webp"
   ],
   birthdaySong: "HBD.MP3"  // 吹灭蜡烛后的生日歌
 };

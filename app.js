@@ -3,6 +3,27 @@ const page = $('#page'), back = $('#back'), music = $('#music'), g = greeting;
 const svg = (id, cls='') => '<svg aria-hidden="true" class="'+cls+'"><use href="#'+id+'"/></svg>';
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const textOf = value => value?.text ?? value;
+const cakeImage='assets/finale/cake-24.webp';
+// 只在需要时取原图。网络偶发失败的 JPG 改用新请求重试一次。
+function fallbackURL(src){
+  if(src.endsWith('.webp'))return src.slice(0,-5)+'.png';
+  return src+(src.includes('?')?'&':'?')+'retry=1';
+}
+page.addEventListener('error',({target})=>{
+  if(!target.matches('img, image') || target.dataset.retried)return;
+  const attr=target.tagName==='IMG'?'src':'href', src=target.getAttribute(attr);
+  if(!src)return;
+  target.dataset.retried='true';
+  setTimeout(()=>{
+    if(target.isConnected && target.getAttribute(attr)===src)target.setAttribute(attr,fallbackURL(src));
+  },350);
+},true);
+function warmImage(src){
+  const image=new Image();
+  image.fetchPriority='low';
+  image.src=src;
+  return image;
+}
 // 正文和自带的手写图片保留原样。界面文字逐字排版，换页时笔迹不变。
 function prose(value) {
   // 白纸手稿按原图坐标取景，透明 PNG 和普通正文仍走原来的显示方式。
@@ -76,7 +97,7 @@ function home(animate=false){
   const n=state.count;
   show('home','<header>'+title(g.title)+'</header>'+
     '<div class="grid">'+g.surprises.map((item,i)=>'<button class="gift '+(i===n?'next':i<n?'done':'later')+'" aria-label="'+(i+1)+' '+esc(textOf(item.label || item.title) || '回忆')+(i<n?'，已收集':i===n?'，打开':'，按顺序打开')+'"><span class="drawing">'+
-    (item.icon?'<img src="'+esc(item.icon)+'" alt="">':sprite('item'+i))+
+    (item.icon?'<img fetchpriority="'+(i===n?'high':'auto')+'" src="'+esc(item.icon)+'" alt="">':sprite('item'+i))+
     (i<n?'<b>'+leaf(i)+'</b>':i===n?svg('rays','rays')+'<b class="hint">'+leaf(i,false)+'</b>':'')+'</span></button>').join('')+'</div>'+
     '<footer>'+svg('bow','bow')+'<div class="slots" aria-hidden="true">'+leafAngles.map((_,i)=>'<span class="slot">'+leaf(i,i<n)+'</span>').join('')+'</div>'+
     (n===4&&!animate?'<button class="resume">'+lettering(state.finished?g.seeAgain:g.goWish)+'</button>':'<p aria-live="polite">'+lettering('已收集 '+n+' / 4')+'</p>')+'</footer>',false);
@@ -86,6 +107,19 @@ function home(animate=false){
     musicBox.unlock();detail(i);
   });
   if($('.resume'))$('.resume').onclick=()=>{if(state.finished){finale(false);musicBox.play(4);}else wish();};
+  // 等首页图标下载完再准备当前可打开的回忆，不抢首屏带宽。
+  const next=g.surprises[n], mark=epoch;
+  if(next && !navigator.connection?.saveData){
+    const pending=Array.from(page.querySelectorAll('.drawing img')).filter(img=>!img.complete || !img.naturalWidth);
+    function prepareStory(){
+      if(epoch!==mark)return;
+      const photo=Array.isArray(next.photo)?next.photo[0]:next.photo;
+      if(photo)warmImage(photo);
+      if(next.body?.src)warmImage(next.body.src);
+    }
+    Promise.all(pending.map(img=>new Promise(resolve=>img.addEventListener('load',resolve,{once:true}))))
+      .then(prepareStory);
+  }
 }
 function detail(i){
   active=i;const item=g.surprises[i], photos=Array.isArray(item.photo)?item.photo:[item.photo];let photo=0;
@@ -109,6 +143,7 @@ function detail(i){
   $('#collect').onclick=()=>{if(!busy){if(i<state.count)home();else collect(i);}};
 }
 async function collect(i){
+  if(i===3)warmImage(cakeImage);
   const from=$('#collect .leaf').getBoundingClientRect();
   state.count=i+1;save();home(true);busy=true;
   const fly=document.querySelectorAll('.slot .leaf')[i],to=fly.getBoundingClientRect();
@@ -139,11 +174,12 @@ function cake(lit=true){
   const flame = '<svg class="flame" viewBox="0 0 40 58" aria-hidden="true"><g filter="url(#pencil)">'+
     '<path d="M22 3C24 17 38 25 37 39C36 50 29 55 19 55C8 55 2 47 3 36C4 24 15 17 22 3Z" fill="#ffdb80" stroke="#e69a60" stroke-width="2"/>'+
     '<path d="M20 25C22 32 29 36 28 44C27 54 11 55 11 44Q10 38 20 25Z" fill="#fff7c9" stroke="none"/></g></svg>';
-  return '<div class="cake" role="img" aria-label="'+cakeLabel(lit)+'"><img src="assets/finale/cake-24.png" alt="">'+
+  return '<div class="cake" role="img" aria-label="'+cakeLabel(lit)+'"><img src="'+cakeImage+'" alt="">'+
     '<div class="candle">'+(lit?flame:'')+'</div></div>';
 }
 function wish(){
   show('wish',clover()+'<p>'+lettering(g.clover)+'</p>'+svg('bow','bow')+'<h1>'+lettering(g.wish)+'</h1><p>'+lettering(g.quiet)+'</p>'+cake()+action('ready',g.ready));
+  if(musicBox.enabled)musicBox.prepareBirthday();
   $('#ready').onclick=()=>{musicBox.unlock();blow();};
 }
 let stream=null, frame=0, holdTimer=0, micPending=false;
@@ -218,12 +254,12 @@ function extinguish(){
   state.finished=true;save();$('.controls').style.visibility='hidden';writeUI($('#listenText'),'愿望已收到 ♡');
   $('h1').innerHTML=lettering(g.finale);back.hidden=true;
   musicBox.play(4);party();
-  setTimeout(()=>finale(true),motionPreference.matches?150:1850);
+  const first=warmImage(g.letter[0]);
+  setTimeout(()=>finale(true,first),motionPreference.matches?150:1850);
 }
-function finale(keepSong){
+function finale(keepSong,first=warmImage(g.letter[0])){
   show('final','<header>'+title(g.finale)+'</header>'+cake(false)+$('#envelopeArt').innerHTML,true,keepSong);
-  const envelope=$('#envelope'), first=new Image();
-  first.src=g.letter[0];
+  const envelope=$('#envelope');
   envelope.onclick=()=>{
     if(busy)return;
     busy=true;
@@ -264,11 +300,18 @@ function openLetter(first){
   async function turn(i){
     if(turning || i<0 || i>last || (current && i===index))return;
     turning=true;
-    const image=upcoming?.getAttribute('src')===pages[i]?upcoming:new Image();
+    let image=upcoming?.getAttribute('src')===pages[i]?upcoming:new Image();
     if(!image.src)image.src=pages[i];
     stage.setAttribute('aria-busy','true');
     try{
-      await image.decode();
+      // 翻页前图片还没放入 DOM，单独处理加载失败，当前页保持可读。
+      try{await image.decode();}
+      catch{
+        if(mark!==epoch)return;
+        image=new Image();
+        image.src=fallbackURL(pages[i]);
+        await image.decode();
+      }
     }catch{
       if(mark!==epoch)return;
       upcoming=null;turning=false;
@@ -292,11 +335,7 @@ function openLetter(first){
     current=incoming;index=i;turning=false;
     current.scrollTop=0;
     controls();
-    upcoming=null;
-    if(i<last){
-      upcoming=new Image();
-      upcoming.src=pages[i+1];
-    }
+    upcoming=i<last?warmImage(pages[i+1]):null;
   }
   prev.onclick=()=>turn(index-1);
   next.onclick=()=>turn(index+1);
